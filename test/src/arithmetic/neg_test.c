@@ -1,27 +1,11 @@
 #include <unity.h>
 
-#include "jml/tests/common.h"
+#include "jml/test/common.h"
 
 #define JML_WITHOUT_PREFIX
 #include "jml/arithmetic/neg.h"
-#include "jml/constructors/mat2x2d.h"
-#include "jml/constructors/mat2x2f.h"
-#include "jml/constructors/mat3x3d.h"
-#include "jml/constructors/mat3x3f.h"
-#include "jml/constructors/mat4x4d.h"
-#include "jml/constructors/mat4x4f.h"
-#include "jml/constructors/vec2d.h"
-#include "jml/constructors/vec2f.h"
-#include "jml/constructors/vec2i.h"
-#include "jml/constructors/vec2u.h"
-#include "jml/constructors/vec3d.h"
-#include "jml/constructors/vec3f.h"
-#include "jml/constructors/vec3i.h"
-#include "jml/constructors/vec3u.h"
-#include "jml/constructors/vec4d.h"
-#include "jml/constructors/vec4f.h"
-#include "jml/constructors/vec4i.h"
-#include "jml/constructors/vec4u.h"
+#include "jml/constructors.h"
+#include "jml/types.h"
 
 static void neg_test_mat2x2d() {
     const Mat2x2d value = neg(
