@@ -1,24 +1,31 @@
 #ifndef JML_TYPES_VEC2D_H
 #define JML_TYPES_VEC2D_H
 
-typedef union JML_Vec2d {
+#pragma push_macro("JLU_WITHOUT_PREFIX")
+#undef JLU_WITHOUT_PREFIX
+
+#include <jlu/float_types.h>
+
+#pragma pop_macro("JLU_WITHOUT_PREFIX")
+
+typedef union {
     struct {
         union {
-            double x, r, s;
+            JLU_F64 x, r, s;
         };
         union {
-            double y, g, t;
+            JLU_F64 y, g, t;
         };
     };
-    double data[2];
+    JLU_F64 data[2];
 } JML_Vec2d;
-
-static_assert(sizeof(JML_Vec2d) == 2 * sizeof(double));
+static_assert(sizeof(JML_Vec2d) == 2 * sizeof(JLU_F64));
 
 #endif  // JML_TYPES_VEC2D_H
 
-#ifdef JML_WITHOUT_PREFIX
+#if defined(JML_WITHOUT_PREFIX) && !defined(JML_TYPES_VEC2D_H_WITHOUT_PREFIX)
+#define JML_TYPES_VEC2D_H_WITHOUT_PREFIX
 
 typedef JML_Vec2d Vec2d;
 
-#endif
+#endif  // JML_TYPES_VEC2D_H_WITHOUT_PREFIX

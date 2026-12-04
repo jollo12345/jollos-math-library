@@ -1,20 +1,27 @@
 #ifndef JML_TYPES_MAT2X2F_H
 #define JML_TYPES_MAT2X2F_H
 
-typedef union JML_Mat2x2f {
-    struct {
-        float m00, m01;
-        float m10, m11;
-    };
-    float data[2][2];
-} JML_Mat2x2f;
+#pragma push_macro("JLU_WITHOUT_PREFIX")
+#undef JLU_WITHOUT_PREFIX
 
-static_assert(sizeof(JML_Mat2x2f) == 4 * sizeof(float));
+#include <jlu/float_types.h>
+
+#pragma pop_macro("JLU_WITHOUT_PREFIX")
+
+typedef union {
+    struct {
+        JLU_F32 m00, m01;
+        JLU_F32 m10, m11;
+    };
+    JLU_F32 data[2][2];
+} JML_Mat2x2f;
+static_assert(sizeof(JML_Mat2x2f) == 4 * sizeof(JLU_F32));
 
 #endif  // JML_TYPES_MAT2X2F_H
 
-#ifdef JML_WITHOUT_PREFIX
+#if defined(JML_WITHOUT_PREFIX) && !defined(JML_TYPES_MAT2X2F_H_WITHOUT_PREFIX)
+#define JML_TYPES_MAT2X2F_H_WITHOUT_PREFIX
 
 typedef JML_Mat2x2f Mat2x2f;
 
-#endif
+#endif  // JML_TYPES_MAT2X2F_H_WITHOUT_PREFIX

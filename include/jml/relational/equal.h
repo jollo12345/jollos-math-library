@@ -1,9 +1,14 @@
 #ifndef JML_RELATIONAL_EQUAL_H
 #define JML_RELATIONAL_EQUAL_H
 
-#include "jml/constructors/vec2b.h"
-#include "jml/constructors/vec3b.h"
-#include "jml/constructors/vec4b.h"
+#pragma push_macro("JML_WITHOUT_PREFIX")
+#pragma push_macro("JLU_WITHOUT_PREFIX")
+#undef JML_WITHOUT_PREFIX
+#undef JLU_WITHOUT_PREFIX
+
+#include <jlu/int_types.h>
+#include <jlu/macros.h>
+
 #include "jml/types/vec2b.h"
 #include "jml/types/vec2d.h"
 #include "jml/types/vec2f.h"
@@ -19,225 +24,71 @@
 #include "jml/types/vec4f.h"
 #include "jml/types/vec4i.h"
 #include "jml/types/vec4u.h"
-#include "jml/util.h"
+#include "jml/util/dim.h"
 
-[[nodiscard]]
-static inline JML_Vec2b JML_equalVec2dVec2d(
-    const JML_Vec2d arg_0,
-    const JML_Vec2d arg_1
-) {
-    return JML_vec2b(
-        (bool)(arg_0.x == arg_1.x),
-        (bool)(arg_0.y == arg_1.y)
-    );
-}
+#pragma pop_macro("JLU_WITHOUT_PREFIX")
+#pragma pop_macro("JML_WITHOUT_PREFIX")
 
-[[nodiscard]]
-static inline JML_Vec2b JML_equalVec2fVec2f(
-    const JML_Vec2f arg_0,
-    const JML_Vec2f arg_1
-) {
-    return JML_vec2b(
-        (bool)(arg_0.x == arg_1.x),
-        (bool)(arg_0.y == arg_1.y)
-    );
-}
+#define JML_DEFINE_EQUAL(n, p)                                   \
+    [[nodiscard, maybe_unused]]                                  \
+    static inline JML_Vec##n##b JML_equal##Vec##n##p##Vec##n##p( \
+        const JML_Vec##n##p arg_0,                               \
+        const JML_Vec##n##p arg_1                                \
+    ) {                                                          \
+        JML_Vec##n##b result;                                    \
+        for (JLU_U8 i = 0; i < JML_dim(arg_0); ++i) {            \
+            result.data[i] = arg_0.data[i] == arg_1.data[i];     \
+        }                                                        \
+        return result;                                           \
+    }
 
-[[nodiscard]]
-static inline JML_Vec2b JML_equalVec2iVec2i(
-    const JML_Vec2i arg_0,
-    const JML_Vec2i arg_1
-) {
-    return JML_vec2b(
-        (bool)(arg_0.x == arg_1.x),
-        (bool)(arg_0.y == arg_1.y)
-    );
-}
+JML_DEFINE_EQUAL(2, d)
+JML_DEFINE_EQUAL(2, f)
+JML_DEFINE_EQUAL(2, i)
+JML_DEFINE_EQUAL(2, u)
 
-[[nodiscard]]
-static inline JML_Vec2b JML_equalVec2uVec2u(
-    const JML_Vec2u arg_0,
-    const JML_Vec2u arg_1
-) {
-    return JML_vec2b(
-        (bool)(arg_0.x == arg_1.x),
-        (bool)(arg_0.y == arg_1.y)
-    );
-}
+JML_DEFINE_EQUAL(3, d)
+JML_DEFINE_EQUAL(3, f)
+JML_DEFINE_EQUAL(3, i)
+JML_DEFINE_EQUAL(3, u)
 
-[[nodiscard]]
-static inline JML_Vec3b JML_equalVec3dVec3d(
-    const JML_Vec3d arg_0,
-    const JML_Vec3d arg_1
-) {
-    return JML_vec3b(
-        (bool)(arg_0.x == arg_1.x),
-        (bool)(arg_0.y == arg_1.y),
-        (bool)(arg_0.z == arg_1.z)
-    );
-}
+JML_DEFINE_EQUAL(4, d)
+JML_DEFINE_EQUAL(4, f)
+JML_DEFINE_EQUAL(4, i)
+JML_DEFINE_EQUAL(4, u)
 
-[[nodiscard]]
-static inline JML_Vec3b JML_equalVec3fVec3f(
-    const JML_Vec3f arg_0,
-    const JML_Vec3f arg_1
-) {
-    return JML_vec3b(
-        (bool)(arg_0.x == arg_1.x),
-        (bool)(arg_0.y == arg_1.y),
-        (bool)(arg_0.z == arg_1.z)
-    );
-}
+#define JML_ADD_EQUAL(type, arg_2)                       \
+    JML_##type : _Generic(                               \
+                     (arg_2),                            \
+                     JML_##type: JML_equal##type##type,  \
+                     default: JLU_INVALID_ARGUMENT_TYPES \
+                 )
 
-[[nodiscard]]
-static inline JML_Vec3b JML_equalVec3iVec3i(
-    const JML_Vec3i arg_0,
-    const JML_Vec3i arg_1
-) {
-    return JML_vec3b(
-        (bool)(arg_0.x == arg_1.x),
-        (bool)(arg_0.y == arg_1.y),
-        (bool)(arg_0.z == arg_1.z)
-    );
-}
-
-[[nodiscard]]
-static inline JML_Vec3b JML_equalVec3uVec3u(
-    const JML_Vec3u arg_0,
-    const JML_Vec3u arg_1
-) {
-    return JML_vec3b(
-        (bool)(arg_0.x == arg_1.x),
-        (bool)(arg_0.y == arg_1.y),
-        (bool)(arg_0.z == arg_1.z)
-    );
-}
-
-[[nodiscard]]
-static inline JML_Vec4b JML_equalVec4dVec4d(
-    const JML_Vec4d arg_0,
-    const JML_Vec4d arg_1
-) {
-    return JML_vec4b(
-        (bool)(arg_0.x == arg_1.x),
-        (bool)(arg_0.y == arg_1.y),
-        (bool)(arg_0.z == arg_1.z),
-        (bool)(arg_0.w == arg_1.w)
-    );
-}
-
-[[nodiscard]]
-static inline JML_Vec4b JML_equalVec4fVec4f(
-    const JML_Vec4f arg_0,
-    const JML_Vec4f arg_1
-) {
-    return JML_vec4b(
-        (bool)(arg_0.x == arg_1.x),
-        (bool)(arg_0.y == arg_1.y),
-        (bool)(arg_0.z == arg_1.z),
-        (bool)(arg_0.w == arg_1.w)
-    );
-}
-
-[[nodiscard]]
-static inline JML_Vec4b JML_equalVec4iVec4i(
-    const JML_Vec4i arg_0,
-    const JML_Vec4i arg_1
-) {
-    return JML_vec4b(
-        (bool)(arg_0.x == arg_1.x),
-        (bool)(arg_0.y == arg_1.y),
-        (bool)(arg_0.z == arg_1.z),
-        (bool)(arg_0.w == arg_1.w)
-    );
-}
-
-[[nodiscard]]
-static inline JML_Vec4b JML_equalVec4uVec4u(
-    const JML_Vec4u arg_0,
-    const JML_Vec4u arg_1
-) {
-    return JML_vec4b(
-        (bool)(arg_0.x == arg_1.x),
-        (bool)(arg_0.y == arg_1.y),
-        (bool)(arg_0.z == arg_1.z),
-        (bool)(arg_0.w == arg_1.w)
-    );
-}
-
-#define JML_equal_GENERIC_2(arg_0, arg_1) _Generic( \
-    (arg_0),                                        \
-    JML_Vec2d: _Generic(                            \
-        (arg_1),                                    \
-        JML_Vec2d: JML_equalVec2dVec2d,             \
-        default: JML_INVALID_ARGUMENT_TYPES         \
-    ),                                              \
-    JML_Vec2f: _Generic(                            \
-        (arg_1),                                    \
-        JML_Vec2f: JML_equalVec2fVec2f,             \
-        default: JML_INVALID_ARGUMENT_TYPES         \
-    ),                                              \
-    JML_Vec2i: _Generic(                            \
-        (arg_1),                                    \
-        JML_Vec2i: JML_equalVec2iVec2i,             \
-        default: JML_INVALID_ARGUMENT_TYPES         \
-    ),                                              \
-    JML_Vec2u: _Generic(                            \
-        (arg_1),                                    \
-        JML_Vec2u: JML_equalVec2uVec2u,             \
-        default: JML_INVALID_ARGUMENT_TYPES         \
-    ),                                              \
-    JML_Vec3d: _Generic(                            \
-        (arg_1),                                    \
-        JML_Vec3d: JML_equalVec3dVec3d,             \
-        default: JML_INVALID_ARGUMENT_TYPES         \
-    ),                                              \
-    JML_Vec3f: _Generic(                            \
-        (arg_1),                                    \
-        JML_Vec3f: JML_equalVec3fVec3f,             \
-        default: JML_INVALID_ARGUMENT_TYPES         \
-    ),                                              \
-    JML_Vec3i: _Generic(                            \
-        (arg_1),                                    \
-        JML_Vec3i: JML_equalVec3iVec3i,             \
-        default: JML_INVALID_ARGUMENT_TYPES         \
-    ),                                              \
-    JML_Vec3u: _Generic(                            \
-        (arg_1),                                    \
-        JML_Vec3u: JML_equalVec3uVec3u,             \
-        default: JML_INVALID_ARGUMENT_TYPES         \
-    ),                                              \
-    JML_Vec4d: _Generic(                            \
-        (arg_1),                                    \
-        JML_Vec4d: JML_equalVec4dVec4d,             \
-        default: JML_INVALID_ARGUMENT_TYPES         \
-    ),                                              \
-    JML_Vec4f: _Generic(                            \
-        (arg_1),                                    \
-        JML_Vec4f: JML_equalVec4fVec4f,             \
-        default: JML_INVALID_ARGUMENT_TYPES         \
-    ),                                              \
-    JML_Vec4i: _Generic(                            \
-        (arg_1),                                    \
-        JML_Vec4i: JML_equalVec4iVec4i,             \
-        default: JML_INVALID_ARGUMENT_TYPES         \
-    ),                                              \
-    JML_Vec4u: _Generic(                            \
-        (arg_1),                                    \
-        JML_Vec4u: JML_equalVec4uVec4u,             \
-        default: JML_INVALID_ARGUMENT_TYPES         \
-    ),                                              \
-    default: JML_INVALID_ARGUMENT_TYPES             \
-)(arg_0, arg_1)
-
-#define JML_equal(...) \
-    JML_DISPATCH(JML_CONCAT_EXPAND(JML_equal_GENERIC_, JML_NARGS(__VA_ARGS__)), __VA_ARGS__)
+#define JML_equal(arg_1, arg_2) _Generic( \
+    (arg_1),                              \
+    JML_ADD_EQUAL(Vec2d, arg_2),          \
+    JML_ADD_EQUAL(Vec2f, arg_2),          \
+    JML_ADD_EQUAL(Vec2i, arg_2),          \
+    JML_ADD_EQUAL(Vec2u, arg_2),          \
+                                          \
+    JML_ADD_EQUAL(Vec3d, arg_2),          \
+    JML_ADD_EQUAL(Vec3f, arg_2),          \
+    JML_ADD_EQUAL(Vec3i, arg_2),          \
+    JML_ADD_EQUAL(Vec3u, arg_2),          \
+                                          \
+    JML_ADD_EQUAL(Vec4d, arg_2),          \
+    JML_ADD_EQUAL(Vec4f, arg_2),          \
+    JML_ADD_EQUAL(Vec4i, arg_2),          \
+    JML_ADD_EQUAL(Vec4u, arg_2),          \
+    default: JLU_INVALID_ARGUMENT_TYPES   \
+)(arg_1, arg_2)
 
 #endif  // JML_RELATIONAL_EQUAL_H
 
-#ifdef JML_WITHOUT_PREFIX
+#if defined(JML_WITHOUT_PREFIX) && !defined(JML_RELATIONAL_EQUAL_H_WITHOUT_PREFIX)
+#define JML_RELATIONAL_EQUAL_H_WITHOUT_PREFIX
 
-#define equal(...) \
-    JML_DISPATCH(JML_CONCAT_EXPAND(JML_equal_GENERIC_, JML_NARGS(__VA_ARGS__)), __VA_ARGS__)
+#define equal(arg_1, arg_2) \
+    JML_equal(arg_1, arg_2)
 
-#endif
+#endif  // JML_RELATIONAL_EQUAL_H_WITHOUT_PREFIX

@@ -1,13 +1,22 @@
 #ifndef JML_GEOMETRIC_CROSS_H
 #define JML_GEOMETRIC_CROSS_H
 
+#pragma push_macro("JML_WITHOUT_PREFIX")
+#pragma push_macro("JLU_WITHOUT_PREFIX")
+#undef JML_WITHOUT_PREFIX
+#undef JLU_WITHOUT_PREFIX
+
+#include <jlu/macros.h>
+
 #include "jml/constructors/vec3d.h"
 #include "jml/constructors/vec3f.h"
 #include "jml/types/vec3d.h"
 #include "jml/types/vec3f.h"
-#include "jml/util.h"
 
-[[nodiscard]]
+#pragma push_macro("JLU_WITHOUT_PREFIX")
+#pragma pop_macro("JML_WITHOUT_PREFIX")
+
+[[nodiscard, maybe_unused]]
 static inline JML_Vec3d JML_crossVec3dVec3d(
     const JML_Vec3d arg_0,
     const JML_Vec3d arg_1
@@ -19,7 +28,7 @@ static inline JML_Vec3d JML_crossVec3dVec3d(
     );
 }
 
-[[nodiscard]]
+[[nodiscard, maybe_unused]]
 static inline JML_Vec3f JML_crossVec3fVec3f(
     const JML_Vec3f arg_0,
     const JML_Vec3f arg_1
@@ -31,29 +40,27 @@ static inline JML_Vec3f JML_crossVec3fVec3f(
     );
 }
 
-#define JML_cross_GENERIC_2(arg_0, arg_1) _Generic( \
-    (arg_0),                                        \
-    JML_Vec3d: _Generic(                            \
-        (arg_1),                                    \
-        JML_Vec3d: JML_crossVec3dVec3d,             \
-        default: JML_INVALID_ARGUMENT_TYPES         \
-    ),                                              \
-    JML_Vec3f: _Generic(                            \
-        (arg_1),                                    \
-        JML_Vec3f: JML_crossVec3fVec3f,             \
-        default: JML_INVALID_ARGUMENT_TYPES         \
-    ),                                              \
-    default: JML_INVALID_ARGUMENT_TYPES             \
+#define JML_cross(arg_0, arg_1) _Generic(   \
+    (arg_0),                                \
+    JML_Vec3d: _Generic(                    \
+        (arg_1),                            \
+        JML_Vec3d: JML_crossVec3dVec3d,     \
+        default: JLU_INVALID_ARGUMENT_TYPES \
+    ),                                      \
+    JML_Vec3f: _Generic(                    \
+        (arg_1),                            \
+        JML_Vec3f: JML_crossVec3fVec3f,     \
+        default: JLU_INVALID_ARGUMENT_TYPES \
+    ),                                      \
+    default: JLU_INVALID_ARGUMENT_TYPES     \
 )(arg_0, arg_1)
-
-#define JML_cross(...) \
-    JML_DISPATCH(JML_CONCAT_EXPAND(JML_cross_GENERIC_, JML_NARGS(__VA_ARGS__)), __VA_ARGS__)
 
 #endif  // JML_GEOMETRIC_CROSS_H
 
-#ifdef JML_WITHOUT_PREFIX
+#if defined(JML_WITHOUT_PREFIX) && !defined(JML_GEOMETRIC_CROSS_H_WITHOUT_PREFIX)
+#define JML_GEOMETRIC_CROSS_H_WITHOUT_PREFIX
 
-#define cross(...) \
-    JML_DISPATCH(JML_CONCAT_EXPAND(JML_cross_GENERIC_, JML_NARGS(__VA_ARGS__)), __VA_ARGS__)
+#define cross(arg_0, arg_1) \
+    JML_cross(arg_0, arg_1)
 
-#endif
+#endif  // JML_GEOMETRIC_CROSS_H_WITHOUT_PREFIX

@@ -1,27 +1,34 @@
 #ifndef JML_TYPES_VEC3U_H
 #define JML_TYPES_VEC3U_H
 
-typedef union JML_Vec3u {
+#pragma push_macro("JLU_WITHOUT_PREFIX")
+#undef JLU_WITHOUT_PREFIX
+
+#include <jlu/int_types.h>
+
+#pragma pop_macro("JLU_WITHOUT_PREFIX")
+
+typedef union {
     struct {
         union {
-            unsigned x, r, s;
+            JLU_U32 x, r, s;
         };
         union {
-            unsigned y, g, t;
+            JLU_U32 y, g, t;
         };
         union {
-            unsigned z, b, p;
+            JLU_U32 z, b, p;
         };
     };
-    unsigned data[3];
+    JLU_U32 data[3];
 } JML_Vec3u;
-
-static_assert(sizeof(JML_Vec3u) == 3 * sizeof(unsigned));
+static_assert(sizeof(JML_Vec3u) == 3 * sizeof(JLU_U32));
 
 #endif  // JML_TYPES_VEC3U_H
 
-#ifdef JML_WITHOUT_PREFIX
+#if defined(JML_WITHOUT_PREFIX) && !defined(JML_TYPES_VEC3U_H_WITHOUT_PREFIX)
+#define JML_TYPES_VEC3U_H_WITHOUT_PREFIX
 
 typedef JML_Vec3u Vec3u;
 
-#endif
+#endif  // JML_TYPES_VEC3U_H_WITHOUT_PREFIX

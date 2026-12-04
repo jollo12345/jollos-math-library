@@ -1,30 +1,37 @@
 #ifndef JML_TYPES_VEC4I_H
 #define JML_TYPES_VEC4I_H
 
-typedef union JML_Vec4i {
+#pragma push_macro("JLU_WITHOUT_PREFIX")
+#undef JLU_WITHOUT_PREFIX
+
+#include <jlu/int_types.h>
+
+#pragma pop_macro("JLU_WITHOUT_PREFIX")
+
+typedef union {
     struct {
         union {
-            int x, r, s;
+            JLU_I32 x, r, s;
         };
         union {
-            int y, g, t;
+            JLU_I32 y, g, t;
         };
         union {
-            int z, b, p;
+            JLU_I32 z, b, p;
         };
         union {
-            int w, a, q;
+            JLU_I32 w, a, q;
         };
     };
-    int data[4];
+    JLU_I32 data[4];
 } JML_Vec4i;
-
-static_assert(sizeof(JML_Vec4i) == 4 * sizeof(int));
+static_assert(sizeof(JML_Vec4i) == 4 * sizeof(JLU_I32));
 
 #endif  // JML_TYPES_VEC4I_H
 
-#ifdef JML_WITHOUT_PREFIX
+#if defined(JML_WITHOUT_PREFIX) && !defined(JML_TYPES_VEC4I_H_WITHOUT_PREFIX)
+#define JML_TYPES_VEC4I_H_WITHOUT_PREFIX
 
 typedef JML_Vec4i Vec4i;
 
-#endif
+#endif  // JML_TYPES_VEC4I_H_WITHOUT_PREFIX

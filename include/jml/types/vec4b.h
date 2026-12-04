@@ -1,7 +1,7 @@
 #ifndef JML_TYPES_VEC4B_H
 #define JML_TYPES_VEC4B_H
 
-typedef union JML_Vec4b {
+typedef union {
     struct {
         union {
             bool x, r, s;
@@ -18,13 +18,13 @@ typedef union JML_Vec4b {
     };
     bool data[4];
 } JML_Vec4b;
-
 static_assert(sizeof(JML_Vec4b) == 4 * sizeof(bool));
 
 #endif  // JML_TYPES_VEC4B_H
 
-#ifdef JML_WITHOUT_PREFIX
+#if defined(JML_WITHOUT_PREFIX) && !defined(JML_TYPES_VEC4B_H_WITHOUT_PREFIX)
+#define JML_TYPES_VEC4B_H_WITHOUT_PREFIX
 
 typedef JML_Vec4b Vec4b;
 
-#endif
+#endif  // JML_TYPES_VEC4B_H_WITHOUT_PREFIX

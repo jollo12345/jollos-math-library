@@ -1,7 +1,7 @@
 #ifndef JML_TYPES_VEC3B_H
 #define JML_TYPES_VEC3B_H
 
-typedef union JML_Vec3b {
+typedef union {
     struct {
         union {
             bool x, r, s;
@@ -15,13 +15,13 @@ typedef union JML_Vec3b {
     };
     bool data[3];
 } JML_Vec3b;
-
 static_assert(sizeof(JML_Vec3b) == 3 * sizeof(bool));
 
 #endif  // JML_TYPES_VEC3B_H
 
-#ifdef JML_WITHOUT_PREFIX
+#if defined(JML_WITHOUT_PREFIX) && !defined(JML_TYPES_VEC3B_H_WITHOUT_PREFIX)
+#define JML_TYPES_VEC3B_H_WITHOUT_PREFIX
 
 typedef JML_Vec3b Vec3b;
 
-#endif
+#endif  // JML_TYPES_VEC3B_H_WITHOUT_PREFIX

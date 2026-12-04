@@ -1,114 +1,151 @@
 #ifndef JML_CONSTRUCTORS_MAT3X3D_H
 #define JML_CONSTRUCTORS_MAT3X3D_H
 
+#pragma push_macro("JLU_WITHOUT_PREFIX")
+#pragma push_macro("JML_WITHOUT_PREFIX")
+#undef JLU_WITHOUT_PREFIX
+#undef JML_WITHOUT_PREFIX
+
+#include <jlu/float_types.h>
+#include <jlu/macros.h>
+
 #include "jml/types/mat3x3d.h"
+#include "jml/types/mat3x3f.h"
 #include "jml/types/vec3d.h"
-#include "jml/util.h"
 
-[[nodiscard]]
+#pragma pop_macro("JML_WITHOUT_PREFIX")
+#pragma pop_macro("JLU_WITHOUT_PREFIX")
+
+[[nodiscard, maybe_unused]]
+static inline JML_Mat3x3d JML_mat3x3dMat3x3d(
+    const JML_Mat3x3d arg_1
+) {
+    return (JML_Mat3x3d){
+        .data = {
+            {arg_1.data[0][0], arg_1.data[0][1], arg_1.data[0][2]},
+            {arg_1.data[1][0], arg_1.data[1][1], arg_1.data[1][2]},
+            {arg_1.data[2][0], arg_1.data[2][1], arg_1.data[2][2]},
+        },
+    };
+}
+
+[[nodiscard, maybe_unused]]
+static inline JML_Mat3x3d JML_mat3x3dMat3x3f(
+    const JML_Mat3x3f arg_1
+) {
+    return (JML_Mat3x3d){
+        .data = {
+            {(JLU_F64)arg_1.data[0][0], (JLU_F64)arg_1.data[0][1], (JLU_F64)arg_1.data[0][2]},
+            {(JLU_F64)arg_1.data[1][0], (JLU_F64)arg_1.data[1][1], (JLU_F64)arg_1.data[1][2]},
+            {(JLU_F64)arg_1.data[2][0], (JLU_F64)arg_1.data[2][1], (JLU_F64)arg_1.data[2][2]},
+        },
+    };
+}
+
+#define JML_mat3x3d_GENERIC_1(arg_1) _Generic( \
+    (arg_1),                                   \
+    JML_Mat3x3d: JML_mat3x3dMat3x3d,           \
+    JML_Mat3x3f: JML_mat3x3dMat3x3f,           \
+    default: JLU_INVALID_ARGUMENT_TYPES        \
+)(arg_1)
+
+[[nodiscard, maybe_unused]]
 static inline JML_Mat3x3d JML_mat3x3dVec3dVec3dVec3d(
-    const JML_Vec3d arg_0,
     const JML_Vec3d arg_1,
-    const JML_Vec3d arg_2
+    const JML_Vec3d arg_2,
+    const JML_Vec3d arg_3
 ) {
-    JML_Mat3x3d result;
-    result.m00 = arg_0.x;
-    result.m01 = arg_0.y;
-    result.m02 = arg_0.z;
-    result.m10 = arg_1.x;
-    result.m11 = arg_1.y;
-    result.m12 = arg_1.z;
-    result.m20 = arg_2.x;
-    result.m21 = arg_2.y;
-    result.m22 = arg_2.z;
-    return result;
+    return (JML_Mat3x3d){
+        .data = {
+            {arg_1.data[0], arg_1.data[1], arg_1.data[2]},
+            {arg_2.data[0], arg_2.data[1], arg_2.data[2]},
+            {arg_3.data[0], arg_3.data[1], arg_3.data[2]},
+        },
+    };
 }
 
-#define JML_mat3x3d_GENERIC_3(arg_0, arg_1, arg_2) _Generic( \
-    (arg_0),                                                 \
+#define JML_mat3x3d_GENERIC_3(arg_1, arg_2, arg_3) _Generic( \
+    (arg_1),                                                 \
     JML_Vec3d: _Generic(                                     \
-        (arg_1),                                             \
+        (arg_2),                                             \
         JML_Vec3d: _Generic(                                 \
-            (arg_2),                                         \
+            (arg_3),                                         \
             JML_Vec3d: JML_mat3x3dVec3dVec3dVec3d,           \
-            default: JML_INVALID_ARGUMENT_TYPES              \
+            default: JLU_INVALID_ARGUMENT_TYPES              \
         ),                                                   \
-        default: JML_INVALID_ARGUMENT_TYPES                  \
+        default: JLU_INVALID_ARGUMENT_TYPES                  \
     ),                                                       \
-    default: JML_INVALID_ARGUMENT_TYPES                      \
-)(arg_0, arg_1, arg_2)
+    default: JLU_INVALID_ARGUMENT_TYPES                      \
+)(arg_1, arg_2, arg_3)
 
-[[nodiscard]]
-static inline JML_Mat3x3d JML_mat3x3dDDDDDDDDD(
-    const double arg_0,
-    const double arg_1,
-    const double arg_2,
-    const double arg_3,
-    const double arg_4,
-    const double arg_5,
-    const double arg_6,
-    const double arg_7,
-    const double arg_8
+[[nodiscard, maybe_unused]]
+static inline JML_Mat3x3d JML_mat3x3dF64F64F64F64F64F64F64F64F64(
+    const JLU_F64 arg_1,
+    const JLU_F64 arg_2,
+    const JLU_F64 arg_3,
+    const JLU_F64 arg_4,
+    const JLU_F64 arg_5,
+    const JLU_F64 arg_6,
+    const JLU_F64 arg_7,
+    const JLU_F64 arg_8,
+    const JLU_F64 arg_9
 ) {
-    JML_Mat3x3d result;
-    result.m00 = arg_0;
-    result.m01 = arg_1;
-    result.m02 = arg_2;
-    result.m10 = arg_3;
-    result.m11 = arg_4;
-    result.m12 = arg_5;
-    result.m20 = arg_6;
-    result.m21 = arg_7;
-    result.m22 = arg_8;
-    return result;
+    return (JML_Mat3x3d){
+        .data = {
+            {arg_1, arg_2, arg_3},
+            {arg_4, arg_5, arg_6},
+            {arg_7, arg_8, arg_9},
+        },
+    };
 }
 
-#define JML_mat3x3d_GENERIC_9(arg_0, arg_1, arg_2, arg_3, arg_4, arg_5, arg_6, arg_7, arg_8) _Generic( \
-    (arg_0),                                                                                           \
-    double: _Generic(                                                                                  \
-        (arg_1),                                                                                       \
-        double: _Generic(                                                                              \
-            (arg_2),                                                                                   \
-            double: _Generic(                                                                          \
-                (arg_3),                                                                               \
-                double: _Generic(                                                                      \
-                    (arg_4),                                                                           \
-                    double: _Generic(                                                                  \
-                        (arg_5),                                                                       \
-                        double: _Generic(                                                              \
-                            (arg_6),                                                                   \
-                            double: _Generic(                                                          \
-                                (arg_7),                                                               \
-                                double: _Generic(                                                      \
-                                    (arg_8),                                                           \
-                                    double: JML_mat3x3dDDDDDDDDD,                                      \
-                                    default: JML_INVALID_ARGUMENT_TYPES                                \
+#define JML_mat3x3d_GENERIC_9(arg_1, arg_2, arg_3, arg_4, arg_5, arg_6, arg_7, arg_8, arg_9) _Generic( \
+    (arg_1),                                                                                           \
+    JLU_F64: _Generic(                                                                                 \
+        (arg_2),                                                                                       \
+        JLU_F64: _Generic(                                                                             \
+            (arg_3),                                                                                   \
+            JLU_F64: _Generic(                                                                         \
+                (arg_4),                                                                               \
+                JLU_F64: _Generic(                                                                     \
+                    (arg_5),                                                                           \
+                    JLU_F64: _Generic(                                                                 \
+                        (arg_6),                                                                       \
+                        JLU_F64: _Generic(                                                             \
+                            (arg_7),                                                                   \
+                            JLU_F64: _Generic(                                                         \
+                                (arg_8),                                                               \
+                                JLU_F64: _Generic(                                                     \
+                                    (arg_9),                                                           \
+                                    JLU_F64: JML_mat3x3dF64F64F64F64F64F64F64F64F64,                   \
+                                    default: JLU_INVALID_ARGUMENT_TYPES                                \
                                 ),                                                                     \
-                                default: JML_INVALID_ARGUMENT_TYPES                                    \
+                                default: JLU_INVALID_ARGUMENT_TYPES                                    \
                             ),                                                                         \
-                            default: JML_INVALID_ARGUMENT_TYPES                                        \
+                            default: JLU_INVALID_ARGUMENT_TYPES                                        \
                         ),                                                                             \
-                        default: JML_INVALID_ARGUMENT_TYPES                                            \
+                        default: JLU_INVALID_ARGUMENT_TYPES                                            \
                     ),                                                                                 \
-                    default: JML_INVALID_ARGUMENT_TYPES                                                \
+                    default: JLU_INVALID_ARGUMENT_TYPES                                                \
                 ),                                                                                     \
-                default: JML_INVALID_ARGUMENT_TYPES                                                    \
+                default: JLU_INVALID_ARGUMENT_TYPES                                                    \
             ),                                                                                         \
-            default: JML_INVALID_ARGUMENT_TYPES                                                        \
+            default: JLU_INVALID_ARGUMENT_TYPES                                                        \
         ),                                                                                             \
-        default: JML_INVALID_ARGUMENT_TYPES                                                            \
+        default: JLU_INVALID_ARGUMENT_TYPES                                                            \
     ),                                                                                                 \
-    default: JML_INVALID_ARGUMENT_TYPES                                                                \
-)(arg_0, arg_1, arg_2, arg_3, arg_4, arg_5, arg_6, arg_7, arg_8)
+    default: JLU_INVALID_ARGUMENT_TYPES                                                                \
+)(arg_1, arg_2, arg_3, arg_4, arg_5, arg_6, arg_7, arg_8, arg_9)
 
 #define JML_mat3x3d(...) \
-    JML_DISPATCH(JML_CONCAT_EXPAND(JML_mat3x3d_GENERIC_, JML_NARGS(__VA_ARGS__)), __VA_ARGS__)
+    JLU_DISPATCH(JLU_CONCAT_EXPAND(JML_mat3x3d_GENERIC_, JLU_NARGS(__VA_ARGS__)), __VA_ARGS__)
 
 #endif  // JML_CONSTRUCTORS_MAT3X3D_H
 
-#ifdef JML_WITHOUT_PREFIX
+#if defined(JML_WITHOUT_PREFIX) && !defined(JML_CONSTRUCTORS_MAT3X3D_H_WITHOUT_PREFIX)
+#define JML_CONSTRUCTORS_MAT3X3D_H_WITHOUT_PREFIX
 
 #define mat3x3d(...) \
-    JML_DISPATCH(JML_CONCAT_EXPAND(JML_mat3x3d_GENERIC_, JML_NARGS(__VA_ARGS__)), __VA_ARGS__)
+    JLU_DISPATCH(JLU_CONCAT_EXPAND(JML_mat3x3d_GENERIC_, JLU_NARGS(__VA_ARGS__)), __VA_ARGS__)
 
-#endif
+#endif  // JML_CONSTRUCTORS_MAT3X3D_H_WITHOUT_PREFIX

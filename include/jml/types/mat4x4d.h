@@ -1,22 +1,29 @@
 #ifndef JML_TYPES_MAT4X4D_H
 #define JML_TYPES_MAT4X4D_H
 
-typedef union JML_Mat4x4d {
-    struct {
-        double m00, m01, m02, m03;
-        double m10, m11, m12, m13;
-        double m20, m21, m22, m23;
-        double m30, m31, m32, m33;
-    };
-    double data[4][4];
-} JML_Mat4x4d;
+#pragma push_macro("JLU_WITHOUT_PREFIX")
+#undef JLU_WITHOUT_PREFIX
 
-static_assert(sizeof(JML_Mat4x4d) == 16 * sizeof(double));
+#include <jlu/float_types.h>
+
+#pragma pop_macro("JLU_WITHOUT_PREFIX")
+
+typedef union {
+    struct {
+        JLU_F64 m00, m01, m02, m03;
+        JLU_F64 m10, m11, m12, m13;
+        JLU_F64 m20, m21, m22, m23;
+        JLU_F64 m30, m31, m32, m33;
+    };
+    JLU_F64 data[4][4];
+} JML_Mat4x4d;
+static_assert(sizeof(JML_Mat4x4d) == 16 * sizeof(JLU_F64));
 
 #endif  // JML_TYPES_MAT4X4D_H
 
-#ifdef JML_WITHOUT_PREFIX
+#if defined(JML_WITHOUT_PREFIX) && !defined(JML_TYPES_MAT4X4D_H_WITHOUT_PREFIX)
+#define JML_TYPES_MAT4X4D_H_WITHOUT_PREFIX
 
 typedef JML_Mat4x4d Mat4x4d;
 
-#endif
+#endif  // JML_TYPES_MAT4X4D_H_WITHOUT_PREFIX
